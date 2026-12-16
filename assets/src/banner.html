@@ -1,0 +1,40 @@
+<!doctype html>
+<meta charset="utf-8">
+<style>
+@font-face{font-family:BC;font-weight:800;font-style:italic;src:url(fonts/barlow-condensed-latin-800-italic.woff2)}
+@font-face{font-family:BC;font-weight:600;src:url(fonts/barlow-condensed-latin-600-normal.woff2)}
+@font-face{font-family:B;font-weight:500;src:url(fonts/barlow-latin-500-normal.woff2)}
+@font-face{font-family:B;font-weight:600;src:url(fonts/barlow-latin-600-normal.woff2)}
+*{box-sizing:border-box;margin:0}
+body{width:1280px;height:640px;overflow:hidden;background:#0b0b0e;color:#f4f4f6;font-family:B,sans-serif;position:relative}
+.glow{position:absolute;inset:0;background:radial-gradient(900px 520px at 12% 0%,rgba(227,16,31,.28),transparent 70%),radial-gradient(700px 500px at 100% 100%,rgba(255,212,0,.10),transparent 70%)}
+.lines{position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(255,255,255,.025) 46px 47px)}
+.left{position:absolute;left:84px;top:150px;width:640px}
+.eyebrow{font:600 22px BC;letter-spacing:.32em;text-transform:uppercase;color:#ff3341;display:flex;align-items:center;gap:14px}
+.eyebrow i{display:block;width:54px;height:6px;background:#e3101f;transform:skewX(-28deg)}
+h1{font:800 italic 176px/0.95 BC;letter-spacing:.02em;text-transform:uppercase;margin-top:16px;text-shadow:0 8px 40px rgba(0,0,0,.6)}
+.tag{font-weight:500;font-size:30px;line-height:1.3;color:#c9cbd4;margin-top:22px}
+.tag b{color:#fff;font-weight:600}
+.meta{margin-top:30px;display:flex;gap:10px;flex-wrap:wrap}
+.pill{font:600 19px BC;letter-spacing:.14em;text-transform:uppercase;padding:7px 14px;border-radius:6px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:#d7d9e0}
+.fork{position:absolute;left:84px;bottom:42px;font-weight:500;font-size:19px;color:#8f8f9b}
+.card{position:absolute;right:92px;top:34px;width:330px;height:330px;border-radius:22px;background:#2f2f33;box-shadow:0 24px 60px rgba(0,0,0,.55);overflow:hidden;border:1px solid rgba(255,255,255,.08)}
+.card img{width:100%;height:100%;display:block}
+.chat{position:absolute;right:60px;top:388px;width:440px;padding:18px 22px;border-radius:16px;background:rgba(18,18,22,.92);border:1px solid rgba(255,255,255,.10);box-shadow:0 20px 50px rgba(0,0,0,.5);font-weight:600;font-size:25px;line-height:1.3}
+.chat .who{color:#fff}.chat .at{color:#ffd400}
+.mic{position:absolute;right:176px;top:548px;display:flex;align-items:center;gap:16px;padding:14px 22px;border-radius:999px;background:#e3101f;box-shadow:0 14px 40px rgba(227,16,31,.45);font:600 24px BC;letter-spacing:.06em;text-transform:uppercase}
+.bars{display:flex;gap:4px;align-items:center;height:28px}.bars span{width:5px;border-radius:3px;background:#fff}
+.chip{position:absolute;right:430px;top:62px;padding:9px 16px;border-radius:8px;background:#ffd400;color:#111;font:700 22px BC;letter-spacing:.08em;text-transform:uppercase;box-shadow:0 10px 30px rgba(255,212,0,.3)}
+</style>
+<div class="glow"></div><div class="lines"></div>
+<div class="left">
+  <div class="eyebrow"><i></i>Le Mans Ultimate</div>
+  <h1>Arnage</h1>
+  <p class="tag">Race overlay, telemetry and <b>voice chat</b> that talks to the in-game chat.</p>
+  <div class="meta"><span class="pill">Voice to chat</span><span class="pill">Wheel buttons</span><span class="pill">Yellow-flag sectors</span></div>
+</div>
+<div class="fork">Fork of Mulsanne by Szymon Polny · Rust · Tauri · Svelte · Windows</div>
+<div class="chip">Yellow flag · S2</div>
+<div class="card"><img src="map.png"></div>
+<div class="chat"><span class="who">H Adel:</span> <span class="at">@Felix Fuentes</span> A faster car is approaching. Please leave some space.</div>
+<div class="mic"><div class="bars"><span style="height:10px"></span><span style="height:22px"></span><span style="height:14px"></span><span style="height:28px"></span><span style="height:18px"></span><span style="height:8px"></span></div>“Tell car 33 …”</div>
