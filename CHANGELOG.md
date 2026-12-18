@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.4.1
+
+### Changed
+- **Sector colours:** purple is now the best sector of the session and green is your personal best (yellow is still slower), matching timing screens elsewhere. This applies to the lap clock, the sector tiles and the qualifying track map.
+- **Standings:** the time of day on track is labelled "Clock" and styled like the air and track temperatures, so it is not mistaken for the time left in the race.
+
+### Added
+- **Fuel:** a setting for the gap between the value, the bar and the laps left.
+
 ## 1.4.0
 
 ### Added

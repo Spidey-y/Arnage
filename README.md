@@ -22,11 +22,11 @@ https://github.com/user-attachments/assets/4a721eb8-2cdf-4a82-ac39-00e3b6adb477
 
 ## Download
 
-**[Arnage_1.4.0_x64-setup.exe](https://github.com/Spidey-y/Arnage/releases/latest)** (Windows 10/11, x64, about 5 MB). What changed: see the [changelog](CHANGELOG.md).
+**[Arnage_1.4.1_x64-setup.exe](https://github.com/Spidey-y/Arnage/releases/latest)** (Windows 10/11, x64, about 5 MB). What changed: see the [changelog](CHANGELOG.md).
 
 - Needs Le Mans Ultimate. The overlay reads the game's built-in shared memory, so there is no game plugin.
 - Voice chat needs a microphone and a CPU with AVX2 and BMI2 (any mainstream CPU from about 2015 on). It downloads a speech model once, about 470 MB, then runs fully offline.
-- The installer is not code-signed, so Windows SmartScreen may warn you. SHA-256: `acbe69bd5dd09d1ce9acb6ff249b4e555a1bd73796a36343d940ebc726438f6b`
+- The installer is not code-signed, so Windows SmartScreen may warn you. SHA-256: `cebc823aeb8059e4419597a7f6deb410e8834237ab2842090107598efd5c6d5a`
 - It installs next to an existing Mulsanne and, on first launch, copies its settings, laps and speech model across. The original is left untouched.
 
 ## At a glance
@@ -91,7 +91,7 @@ Three bars (fuel, virtual energy, hybrid) with a pit row: **Add**, **+1 lap** an
 - *Add* matches the in-game MFD's "fuel required" for the race distance, capped by the room in the tank.
 - It follows what you are doing. Request a stop and it works out what to add for the end of the lap; enter the pit lane and *Pit by* reads **Now**, so pitting earlier than planned shows the right amount instead of the planned one.
 - Usage history is seeded from the last 24 hours of laps on the same track and car, so the planner has data right after a restart.
-- Set the **width** of the widget and the **thickness** of the bars.
+- Set the **width** of the widget, the **thickness** of the bars and the **gap** between the value, the bar and the laps left.
 
 ![Fuel and energy: three bars, the pit row, and the width and thickness settings](assets/screenshots/overlays-fuel.png)
 
@@ -99,7 +99,7 @@ Three bars (fuel, virtual energy, hybrid) with a pit row: **Add**, **+1 lap** an
 
 - Grouped per class with each class's leader lap and expected laps, a virtual-energy column that only shows for classes that have it, places gained or lost since the start, and your row in your class colour.
 - **Correct intervals in multiclass.** The gap to the car ahead is measured on track, so being lapped by a hypercar no longer turns the gap to the car in front of you in your own class into "+1L" or "-".
-- A header with the session time left, the **time of day on track**, and air and track temperatures with labels.
+- A header with the session time left, a labelled **clock** (time of day on track) beside the air and track temperatures, and the grip level.
 - Choose how many leaders, cars in front and cars behind to show. 14 settings became 21.
 
 ![Input trace settings](assets/screenshots/overlays-input-trace.png)
@@ -118,13 +118,13 @@ Throttle, brake, clutch and steering lines and bars toggle separately, with a re
 
 ### Lap timing, flags and the track map
 
-- **Lap timing.** The lap clock turns purple (your best), green (session best) or yellow (slower) for a moment each time you finish a sector, and you can switch that off. A delta bar offers a choice of reference: all-time personal best, best lap this session, or the game's session best.
+- **Lap timing.** The lap clock turns purple (best of the session), green (your personal best) or yellow (slower) for a moment each time you finish a sector, and you can switch that off. A delta bar offers a choice of reference: all-time personal best, best lap this session, or the game's session best.
 
 ![Lap timing settings, with the sector-colour switch](assets/screenshots/overlays-lap-timing.png)
 - **Flags.** The yellow-flag banner leads with the sector (**S2**) so it reads at a glance, with blue and full course banners alongside. The demo mode cycles through each of them so you can set the widget up without waiting for a real flag.
 
 ![The yellow-flag banner, leading with the sector](assets/screenshots/flags-yellow-sector.png)
-- **Track map.** Class colours, class position in the dots, leader ring, dimming of cars a lap down, track colour and width. Yellow flags paint their sector, or the whole lap for a full course yellow. In qualifying, each sector lights up in the colour of your time for 1.5 s after you cross it. The sector lines are learned from cars crossing them. 2 settings became 13.
+- **Track map.** Class colours, class position in the dots, leader ring, dimming of cars a lap down, track colour and width. Yellow flags paint their sector, or the whole lap for a full course yellow. In qualifying, each sector lights up in the colour of your time (purple, green or yellow as above) for 1.5 s after you cross it. The sector lines are learned from cars crossing them. 2 settings became 13.
 
 ![Yellow sectors on the track map, shown with demo data: normal, sector 2 yellow, full course yellow](assets/screenshots/track-map-sectors.png)
 
