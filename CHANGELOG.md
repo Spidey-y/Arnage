@@ -5,7 +5,7 @@
 ### Added
 - **Voice confirm widget:** a new widget that shows the message you just dictated with a countdown, so you can check it on screen. Press the voice button again to send it. It has settings for the width, background opacity, title, font size and weight, timer size and weight, the countdown bar (toggle, height, opacity) and the hint.
 - **Voice to chat:** "Confirm with" now offers *Read aloud*, *On-screen widget* or *Both*.
-- **Voice to chat:** a dismiss key and wheel button. While a message waits for confirmation, pressing it skips the wait and sends the message at once.
+- **Voice to chat:** a dismiss key and wheel button. While a message waits for confirmation, pressing it drops the message at once instead of waiting for the countdown. Nothing is sent.
 - **Delta:** three chips (S1, S2, S3) under the bar show the time you gained or lost in each sector against your reference.
 - **Track map:** choose which sessions light up the sectors (practice, qualifying, race) and for how long. Your own car has a ring in your class colour, and class leaders wear a small crown.
 - **Input trace:** the rev bar flashes blue or yellow while the pit limiter is on, or not at all. It is a setting.
