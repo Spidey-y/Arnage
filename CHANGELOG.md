@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.5.0
+
+### Added
+- **Voice confirm widget:** a new widget that shows the message you just dictated with a countdown, so you can check it on screen. Press the voice button again to send it. It has settings for the width, background opacity, title, font size and weight, timer size and weight, the countdown bar (toggle, height, opacity) and the hint.
+- **Voice to chat:** "Confirm with" now offers *Read aloud*, *On-screen widget* or *Both*.
+- **Voice to chat:** a dismiss key and wheel button. While a message waits for confirmation, pressing it skips the wait and sends the message at once.
+- **Delta:** three chips (S1, S2, S3) under the bar show the time you gained or lost in each sector against your reference.
+- **Track map:** choose which sessions light up the sectors (practice, qualifying, race) and for how long. Your own car has a ring in your class colour, and class leaders wear a small crown.
+- **Input trace:** the rev bar flashes blue or yellow while the pit limiter is on, or not at all. It is a setting.
+
+### Changed
+- **Sector colours:** purple is now the best sector of your class in the session, taken from every car's laps, not only yours. Green is still your personal best and yellow is slower.
+- **Lap timing:** the sector tiles are the same size as the Delta chips.
+- **Flags:** banners stack upward from the widget's position, so a new flag no longer covers what is below it.
+- **Settings:** 108 widget settings in total.
+
+### Fixed
+- **Flags:** in a race the chequered flag waits for your own finish, instead of appearing a lap early when the leader finishes.
+
 ## 1.4.1
 
 ### Changed

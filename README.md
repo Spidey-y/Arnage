@@ -10,7 +10,7 @@
 
 # Arnage
 
-**A Le Mans Ultimate overlay that you can talk to.** Press a wheel button, say what you want to tell another driver, hear it read back, confirm, and it lands in the game's chat. Around that sits a full race HUD: fuel and energy planning, multiclass standings, tyres and brakes, lap timing, flags and a live track map.
+**A Le Mans Ultimate overlay that you can talk to.** Press a wheel button, say what you want to tell another driver, check it on screen or hear it read back, confirm, and it lands in the game's chat. Around that sits a full race HUD: fuel and energy planning, multiclass standings, tyres and brakes, lap timing, flags and a live track map.
 
 Arnage is a fork of the open-source overlay and telemetry app [Mulsanne](https://github.com/fstabber/mulsanne), with **voice-to-chat** as the headline addition. Everything else listed here is also new on top of it.
 
@@ -22,23 +22,23 @@ https://github.com/user-attachments/assets/4a721eb8-2cdf-4a82-ac39-00e3b6adb477
 
 ## Download
 
-**[Arnage_1.4.1_x64-setup.exe](https://github.com/Spidey-y/Arnage/releases/latest)** (Windows 10/11, x64, about 5 MB). What changed: see the [changelog](CHANGELOG.md).
+**[Arnage_1.5.0_x64-setup.exe](https://github.com/Spidey-y/Arnage/releases/latest)** (Windows 10/11, x64, about 5 MB). What changed: see the [changelog](CHANGELOG.md).
 
 - Needs Le Mans Ultimate. The overlay reads the game's built-in shared memory, so there is no game plugin.
 - Voice chat needs a microphone and a CPU with AVX2 and BMI2 (any mainstream CPU from about 2015 on). It downloads a speech model once, about 470 MB, then runs fully offline.
-- The installer is not code-signed, so Windows SmartScreen may warn you. SHA-256: `cebc823aeb8059e4419597a7f6deb410e8834237ab2842090107598efd5c6d5a`
+- The installer is not code-signed, so Windows SmartScreen may warn you. SHA-256: `768ee7451f5274c4428be5afb2e342f0e0ebb523ecc3361446d9db6b819403ce`
 - It installs next to an existing Mulsanne and, on first launch, copies its settings, laps and speech model across. The original is left untouched.
 
 ## At a glance
 
 | | |
 |---|---|
-| **Voice to chat** | The main feature. Press a key or wheel button, speak, press again. Transcribed on your PC, read back, sent once you confirm. [Details.](#voice-to-chat) |
+| **Voice to chat** | The main feature. Press a key or wheel button, speak, press again. Transcribed on your PC, shown on screen and/or read back, sent once you confirm, or dropped with a dismiss key. [Details.](#voice-to-chat) |
 | **Wheel and button-box input** | Bind any wheel or button-box button, e.g. on a Moza R5 base, as push-to-talk. It works while the game has focus and does not disturb force feedback. |
 | **Fuel and energy planner** | Fuel, virtual energy and hybrid bars with a pit row that works out what to add, including when you pit earlier than planned. [Details.](#fuel-and-energy) |
 | **Multiclass standings** | Per-class groups with correct gaps even when a hypercar laps you. [Details.](#standings) |
-| **Live timing feedback** | Sector colours on the lap clock, and on the track map in qualifying. [Details.](#lap-timing-flags-and-the-track-map) |
-| **Customisable** | 14 HUD widgets, now 92 settings (up from 42 in Mulsanne), with live previews and profiles. |
+| **Live timing feedback** | Sector colours on the lap clock and the track map, and per-sector time gained or lost under the delta. [Details.](#lap-timing-delta-flags-and-the-track-map) |
+| **Customisable** | 15 HUD widgets, now 108 settings (up from 42 in Mulsanne), with live previews and profiles. |
 | **Local-only** | Update checking and the online features (rankings, schedule, uploads) are removed. Nothing leaves your PC except the one-time model download. |
 
 ## Voice to chat
@@ -66,9 +66,19 @@ The Voice page lists every form with the chat line it produces: [see it](assets/
 
 ![In game: a voice message in the chat](assets/screenshots/in-game-voice-message.jpg)
 
+**Checking it before it goes.** Choose how you confirm, under *Confirm with*:
+
+- **Read aloud:** the message is spoken back, and a press sends it.
+- **On-screen widget:** the new **Voice confirm** widget shows the message with a countdown bar and the seconds left, and nothing is read out. A press sends it.
+- **Both:** the widget and the read-back together. A press still sends at once and cuts the voice short.
+
+If you change your mind, a **dismiss key** (or a wheel button) drops the message the moment you press it instead of waiting for the countdown to run out. The widget's width, background opacity, font size and weight, timer text, bar and hint are all adjustable, and it grows upward from its position so it never covers what is below it.
+
+![The Voice confirm widget and its settings](assets/screenshots/overlays-voice-confirm.png)
+
 **Designed not to embarrass you:**
 
-- Nothing is sent without a confirm press, and the read-back names the car and driver it found.
+- Nothing is sent without a confirm press, and the message names the car and driver it found.
 - If the target is not recognised, nothing is broadcast. A car that does not exist, is you, or has no number is refused out loud.
 - A leading `/` is stripped so speech can never become a game command; messages are one line and capped at the game's 200 characters.
 - Demo data, a closed game and a missing speech model each say so instead of sending.
@@ -78,9 +88,9 @@ The Voice page lists every form with the chat line it produces: [see it](assets/
 
 ## The HUD
 
-14 widgets (dashboard, input trace, electronics, lap timing, delta, session, standings, relative, flags, fuel and energy, tyres, damage, track map, weather). Everything is movable, scalable and optional, and the Overlays page shows each widget live while you tune it. You can keep several profiles, set a global scale and opacity, and drag everything into place with the on-screen layout editor (from Mulsanne).
+15 widgets (dashboard, input trace, electronics, lap timing, delta, session, standings, relative, flags, voice confirm, fuel and energy, tyres, damage, track map, weather). Everything is movable, scalable and optional, and the Overlays page shows each widget live while you tune it. You can keep several profiles, set a global scale and opacity, and drag everything into place with the on-screen layout editor (from Mulsanne).
 
-![All 14 widgets on demo data, here under a full course yellow](assets/screenshots/hud-full.png)
+![The HUD on demo data, here under a full course yellow](assets/screenshots/hud-full.png)
 
 ![Standings settings, with a live preview and every option](assets/screenshots/overlays-standings.png)
 
@@ -106,7 +116,7 @@ Three bars (fuel, virtual energy, hybrid) with a pit row: **Add**, **+1 lap** an
 
 ### Input trace
 
-Throttle, brake, clutch and steering lines and bars toggle separately, with a rev bar that starts at a percentage you choose, gear and speed readouts, and full control of spacing and size. 5 settings became 23.
+Throttle, brake, clutch and steering lines and bars toggle separately, with a rev bar that starts at a percentage you choose and **flashes blue or yellow while the pit limiter is on**, gear and speed readouts, and full control of spacing and size. 5 settings became 24.
 
 ### Tyres, brakes and damage
 
@@ -116,15 +126,21 @@ Throttle, brake, clutch and steering lines and bars toggle separately, with a re
 
 ![Tyres and Damage in full and compact mode](assets/screenshots/tyres-damage-modes.png)
 
-### Lap timing, flags and the track map
+### Lap timing, delta, flags and the track map
 
-- **Lap timing.** The lap clock turns purple (best of the session), green (your personal best) or yellow (slower) for a moment each time you finish a sector, and you can switch that off. A delta bar offers a choice of reference: all-time personal best, best lap this session, or the game's session best.
+- **Sector colours.** Purple is the best sector of **your class** in the session, taken from every car's completed laps, green is your personal best and yellow is slower, as on a timing screen. The lap clock takes that colour for a moment each time you finish a sector, and you can switch that off.
+- **Lap timing.** The sector tiles use the same colours, and the delta bar offers a choice of reference: all-time personal best, best lap this session, or the game's session best.
 
 ![Lap timing settings, with the sector-colour switch](assets/screenshots/overlays-lap-timing.png)
-- **Flags.** The yellow-flag banner leads with the sector (**S2**) so it reads at a glance, with blue and full course banners alongside. The demo mode cycles through each of them so you can set the widget up without waiting for a real flag.
+- **Delta.** Three chips under the bar (S1, S2, S3) show the time you gained or lost in each sector against your reference, green when faster and red when slower. Chips for sectors you have not reached yet keep last lap's values, dimmed, and a record sector still reads as faster on the lap that set it.
+
+![Delta settings, with the sector chips](assets/screenshots/overlays-delta.png)
+- **Flags.** The yellow-flag banner leads with the sector (**S2**) so it reads at a glance, with blue and full course banners alongside. Banners stack **upward**, so a second flag pushes the first one up instead of covering what is below. In a race the chequered flag waits until *you* cross the line, rather than showing as soon as the leader finishes. The demo mode cycles through each flag so you can set the widget up without waiting for a real one.
 
 ![The yellow-flag banner, leading with the sector](assets/screenshots/flags-yellow-sector.png)
-- **Track map.** Class colours, class position in the dots, leader ring, dimming of cars a lap down, track colour and width. Yellow flags paint their sector, or the whole lap for a full course yellow. In qualifying, each sector lights up in the colour of your time (purple, green or yellow as above) for 1.5 s after you cross it. The sector lines are learned from cars crossing them. 2 settings became 13.
+- **Track map.** Class colours, class position in the dots, dimming of cars a lap down, track colour and width. Your own car has a ring in your class colour and class leaders wear a small crown. Yellow flags paint their sector, or the whole lap for a full course yellow. Sector colours can light up the track after you cross each sector, and you choose which sessions (practice, qualifying, race) and how long the colour stays. The sector lines are learned from cars crossing them. 2 settings became 16.
+
+![Track map settings, with the per-session sector colours](assets/screenshots/overlays-track-map.png)
 
 ![Yellow sectors on the track map, shown with demo data: normal, sector 2 yellow, full course yellow](assets/screenshots/track-map-sectors.png)
 
@@ -141,6 +157,8 @@ For anyone reading this as a portfolio piece, the problems that were not obvious
 - **Confirming while it is still talking.** The read-back runs on its own thread while the worker listens for the confirm press and can cut the speech short. Presses are ignored in the phases where they would queue a second turn.
 - **Gaps that survive multiclass.** The game's laps-behind-the-leader counts are relative to the overall leader, so they are wrong for the car ahead in your own class. Intervals are computed from physical progress round the lap instead.
 - **Sector lines the game never reports.** The map learns where each sector starts from cars crossing from one sector to the next, keeps the earliest position seen, rejects teleports and lap wraps, and saves it per track.
+- **Best sectors across a whole class.** The game reports each car's best S1 but gives S2 as S1 plus S2 and no S3 at all. The overlay watches every other car's completed laps, takes S1, S2 minus S1 and the lap minus S2, ignores laps whose parts do not add up, and keeps a best per class so a hypercar never owns the purple in a GT3 session.
+- **A flag per car, not per session.** The game's session phase flips to "over" when the leader finishes, so a chequered flag driven by it appears a lap early for everyone else. In a race it now follows the player's own finish status.
 - **A fixed build target.** whisper.cpp is built for a fixed CPU baseline, and the app checks the CPU at runtime and says so rather than crashing on an unsupported one.
 - **Testing a voice pipeline.** The turn logic is a state machine behind an `Io` trait, so the 150+ Rust tests drive whole turns with fakes, with no microphone, speaker or game.
 
