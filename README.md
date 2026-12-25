@@ -22,11 +22,11 @@ https://github.com/user-attachments/assets/4a721eb8-2cdf-4a82-ac39-00e3b6adb477
 
 ## Download
 
-**[Arnage_1.5.1_x64-setup.exe](https://github.com/Spidey-y/Arnage/releases/latest)** (Windows 10/11, x64, about 5 MB). What changed: see the [changelog](CHANGELOG.md).
+**[Arnage_1.5.2_x64-setup.exe](https://github.com/Spidey-y/Arnage/releases/latest)** (Windows 10/11, x64, about 5 MB). What changed: see the [changelog](CHANGELOG.md).
 
 - Needs Le Mans Ultimate. The overlay reads the game's built-in shared memory, so there is no game plugin.
 - Voice chat needs a microphone and a CPU with AVX2 and BMI2 (any mainstream CPU from about 2015 on). It downloads a speech model once, about 470 MB, then runs fully offline. The model uses about 1.2 GB of memory while loaded and is freed after 5 minutes without a message.
-- The installer is not code-signed, so Windows SmartScreen may warn you. SHA-256: `be81ff4d780309d13bc6f9907a2c334b6ef18bd2dcc0736bd2a0da1cefd9abab`
+- The installer is not code-signed, so Windows SmartScreen may warn you. SHA-256: `d71860a4a0fc5c87e4711d8a9f6cbbd6886ad5d810fb292a5dc18cd699c84641`
 - It installs next to an existing Mulsanne and, on first launch, copies its settings, laps and speech model across. The original is left untouched.
 
 ## At a glance
@@ -162,6 +162,7 @@ For anyone reading this as a portfolio piece, the problems that were not obvious
 - **Doing less while you race.** Each window gets its own telemetry stream at the rate it needs, slower widgets skip updates, and an overlay with nothing to show gets four updates a second. The speech model loads while you are speaking, so freeing it between messages is barely noticeable.
 - **A flag per car, not per session.** The game's session phase flips to "over" when the leader finishes, so a chequered flag driven by it appears a lap early for everyone else. In a race it now follows the player's own finish status.
 - **A fixed build target.** whisper.cpp is built for a fixed CPU baseline, and the app checks the CPU at runtime and says so rather than crashing on an unsupported one.
+- **The first word went missing.** Misheard messages looked like a weak speech model. The real cause was order: the start beep played before the microphone opened, so the first 0.35 s of speech was lost. Cutting that much from ten test recordings took wrong words from 9% to 32%. The microphone now opens before the beep, about 40 ms after the press.
 - **Testing a voice pipeline.** The turn logic is a state machine behind an `Io` trait, so the 150+ Rust tests drive whole turns with fakes, with no microphone, speaker or game.
 
 ## Built with

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.2
+
+### Fixed
+- **Voice to chat:** the start of your message could be cut off, which led to wrong words. The microphone opened only after the start beep, about 0.35 seconds after you pressed the button. It now opens as you press, before the beep, so you can start talking straight away.
+
 ## 1.5.1
 
 ### Fixed
