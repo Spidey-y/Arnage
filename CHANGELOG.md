@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.5.1
+
+### Fixed
+- **Voice to chat:** the wheel could stop responding, with no beep and no way to assign a button, when both a voice button and a dismiss button were bound to it. This started in 1.5.0.
+- **Sector colours:** green is now your best sector of this session, not your all-time best. This applies to Lap timing and the track map. The Delta chips compare with your session best too, or with your class's best if that is the delta's reference.
+
+### Performance
+- **Memory:** the speech model, about 1.2 GB, is freed after 5 minutes without a voice message. It loads again while you speak.
+- **CPU:** about 19% less than 1.5.0 with the overlay running, measured with demo data on one PC.
+- **Update rates:** Standings, Damage and Track map now update up to 30 times a second, and Relative, Fuel and Weather up to 10. The other widgets still follow your update rate setting.
+- **Main window:** it gets up to 10 updates a second, and none while minimised. The overlay slows down while it is hidden in the menus.
+
 ## 1.5.0
 
 ### Added

@@ -22,11 +22,11 @@ https://github.com/user-attachments/assets/4a721eb8-2cdf-4a82-ac39-00e3b6adb477
 
 ## Download
 
-**[Arnage_1.5.0_x64-setup.exe](https://github.com/Spidey-y/Arnage/releases/latest)** (Windows 10/11, x64, about 5 MB). What changed: see the [changelog](CHANGELOG.md).
+**[Arnage_1.5.1_x64-setup.exe](https://github.com/Spidey-y/Arnage/releases/latest)** (Windows 10/11, x64, about 5 MB). What changed: see the [changelog](CHANGELOG.md).
 
 - Needs Le Mans Ultimate. The overlay reads the game's built-in shared memory, so there is no game plugin.
-- Voice chat needs a microphone and a CPU with AVX2 and BMI2 (any mainstream CPU from about 2015 on). It downloads a speech model once, about 470 MB, then runs fully offline.
-- The installer is not code-signed, so Windows SmartScreen may warn you. SHA-256: `768ee7451f5274c4428be5afb2e342f0e0ebb523ecc3361446d9db6b819403ce`
+- Voice chat needs a microphone and a CPU with AVX2 and BMI2 (any mainstream CPU from about 2015 on). It downloads a speech model once, about 470 MB, then runs fully offline. The model uses about 1.2 GB of memory while loaded and is freed after 5 minutes without a message.
+- The installer is not code-signed, so Windows SmartScreen may warn you. SHA-256: `be81ff4d780309d13bc6f9907a2c334b6ef18bd2dcc0736bd2a0da1cefd9abab`
 - It installs next to an existing Mulsanne and, on first launch, copies its settings, laps and speech model across. The original is left untouched.
 
 ## At a glance
@@ -128,11 +128,11 @@ Throttle, brake, clutch and steering lines and bars toggle separately, with a re
 
 ### Lap timing, delta, flags and the track map
 
-- **Sector colours.** Purple is the best sector of **your class** in the session, taken from every car's completed laps, green is your personal best and yellow is slower, as on a timing screen. The lap clock takes that colour for a moment each time you finish a sector, and you can switch that off.
+- **Sector colours.** Purple is the best sector of **your class** in the session, taken from every car's completed laps, green is your own best this session and yellow is slower, as on a timing screen. The lap clock takes that colour for a moment each time you finish a sector, and you can switch that off.
 - **Lap timing.** The sector tiles use the same colours, and the delta bar offers a choice of reference: all-time personal best, best lap this session, or the game's session best.
 
 ![Lap timing settings, with the sector-colour switch](assets/screenshots/overlays-lap-timing.png)
-- **Delta.** Three chips under the bar (S1, S2, S3) show the time you gained or lost in each sector against your reference, green when faster and red when slower. Chips for sectors you have not reached yet keep last lap's values, dimmed, and a record sector still reads as faster on the lap that set it.
+- **Delta.** Three chips under the bar (S1, S2, S3) show the time you gained or lost in each sector against your best sectors this session, or your class's best if that is the delta's reference, green when faster and red when slower. Chips for sectors you have not reached yet keep last lap's values, dimmed, and a record sector still reads as faster on the lap that set it.
 
 ![Delta settings, with the sector chips](assets/screenshots/overlays-delta.png)
 - **Flags.** The yellow-flag banner leads with the sector (**S2**) so it reads at a glance, with blue and full course banners alongside. Banners stack **upward**, so a second flag pushes the first one up instead of covering what is below. In a race the chequered flag waits until *you* cross the line, rather than showing as soon as the leader finishes. The demo mode cycles through each flag so you can set the widget up without waiting for a real one.
@@ -158,6 +158,8 @@ For anyone reading this as a portfolio piece, the problems that were not obvious
 - **Gaps that survive multiclass.** The game's laps-behind-the-leader counts are relative to the overall leader, so they are wrong for the car ahead in your own class. Intervals are computed from physical progress round the lap instead.
 - **Sector lines the game never reports.** The map learns where each sector starts from cars crossing from one sector to the next, keeps the earliest position seen, rejects teleports and lap wraps, and saves it per track.
 - **Best sectors across a whole class.** The game reports each car's best S1 but gives S2 as S1 plus S2 and no S3 at all. The overlay watches every other car's completed laps, takes S1, S2 minus S1 and the lap minus S2, ignores laps whose parts do not add up, and keeps a best per class so a hypercar never owns the purple in a GT3 session.
+- **One wheel, two buttons, one deadlock.** The send and dismiss buttons each had a thread reading the wheel, and both opened it at the same instant. DirectInput sometimes hung for good when that happened, with no error. A small stress test froze in 32 of 72 runs; opening the wheel one thread at a time brought it to 0 of 84.
+- **Doing less while you race.** Each window gets its own telemetry stream at the rate it needs, slower widgets skip updates, and an overlay with nothing to show gets four updates a second. The speech model loads while you are speaking, so freeing it between messages is barely noticeable.
 - **A flag per car, not per session.** The game's session phase flips to "over" when the leader finishes, so a chequered flag driven by it appears a lap early for everyone else. In a race it now follows the player's own finish status.
 - **A fixed build target.** whisper.cpp is built for a fixed CPU baseline, and the app checks the CPU at runtime and says so rather than crashing on an unsupported one.
 - **Testing a voice pipeline.** The turn logic is a state machine behind an `Io` trait, so the 150+ Rust tests drive whole turns with fakes, with no microphone, speaker or game.
