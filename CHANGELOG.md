@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.5.3
+
+### Fixed
+- **Standings, race gaps:** gaps are now measured live. Arnage notes when every car passes 200 points around the lap, and the gap is how long ago the car ahead passed the point the car behind just reached. They used to come from the game's time behind the leader, which only changes at the timing lines and is measured against the overall leader, so they updated late and could be wrong when a faster class had lapped some cars but not others. Standings also get every overlay update again.
+- **Standings, practice and qualifying:** the gap column shows each car's best lap against the class leader's, not against the car just ahead. Its header reads "Gap" outside races.
+- **Lap timing:** the predicted lap is based on your best lap this session, not your all-time best. It stays blank until you set a clean lap in the session.
+- **Laps the game refuses:** a lap that LMU does not count is no longer recorded as valid, so it can't become your best lap. Arnage now waits for the game to score each lap and follows its verdict.
+- **Inputs, pit limiter:** the rev bar blinks again with the limiter on. It stayed solid when Windows animation effects were turned off.
+
 ## 1.5.2
 
 ### Fixed
